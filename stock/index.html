@@ -144,6 +144,8 @@ ol.steps li::before{content:counter(s,decimal-leading-zero);flex:0 0 30px;font-f
   .foot-in{grid-template-columns:1fr}
   .tr{grid-template-columns:1fr 1fr;gap:0}
   .th{display:none}
+  .tbl .tr:has(.th){display:none}
+  .formula{font-size:.78rem;padding:14px 14px}
   .td{border-bottom:0;padding:5px 0}
   .tr{border-bottom:1px solid var(--line);padding:14px 16px;gap:4px 12px;background:#fff}
   .tr .td::before{content:attr(data-label) ": ";color:var(--muted);font-size:.8rem}
