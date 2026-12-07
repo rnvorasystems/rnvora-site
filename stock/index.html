@@ -41,7 +41,7 @@ p + p{margin-top:10px}
 .btn-primary{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;box-shadow:0 8px 24px rgba(27,111,224,.28)}
 .btn-ghost{border:1.5px solid var(--line);color:var(--navy);background:#fff}
 .caption{color:var(--muted);font-size:13.5px;margin-top:8px}
-.status{color:var(--teal);font-size:13.5px;margin-top:8px;font-weight:600}
+.status{color:#b45309;font-size:13.5px;margin-top:8px;font-weight:600}
 .status:empty{display:none}
 .rows{display:grid;gap:12px}
 .row{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -197,15 +197,18 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px;text-align:center
   };
   var status=document.getElementById('dlStatus');
   function save(f){
-    var bin=atob(f.b64),u8=new Uint8Array(bin.length);
-    for(var i=0;i<bin.length;i++){u8[i]=bin.charCodeAt(i);}
-    var blob=new Blob([u8],{type:f.mime});
-    var url=URL.createObjectURL(blob);
-    var a=document.createElement('a');
-    a.href=url;a.download=f.name;a.rel='noopener';
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(url);},60000);
-    if(status){status.textContent='بدأ تنزيل '+f.name+' ('+(u8.length/1024).toFixed(0)+' كيلوبايت).';}
+    try{
+      var bin=atob(f.b64),u8=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++){u8[i]=bin.charCodeAt(i);}
+      var blob=new Blob([u8],{type:f.mime});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.href=url;a.download=f.name;a.rel='noopener';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},60000);
+    }catch(e){
+      if(status){status.textContent='التحميل مش شغال في المتصفح ده. افتح «افتح الشيت في جوجل شيتس» واعمل نسخة عندك.';}
+    }
   }
   var ds=document.getElementById('dlSheet'); if(ds){ds.addEventListener('click',function(){save(FILES.sheet);});}
   var dp=document.getElementById('dlPdf'); if(dp){dp.addEventListener('click',function(){save(FILES.pdf);});}
