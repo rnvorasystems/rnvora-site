@@ -39,7 +39,8 @@
   --line:#DED7C7;
   --line-d:rgba(255,255,255,.14);
   --accent:#0F5BE0;
-  --accent-2:#0E7C6B;
+  --accent-l:#6E9BFF;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
   --r:14px;
   --wrap:1180px;
   --ease:cubic-bezier(.22,.7,.28,1);
@@ -68,8 +69,8 @@ h2{font-size:clamp(1.55rem,3vw,2.35rem);line-height:1.28}
 h3{font-size:1.06rem;line-height:1.45;font-weight:600}
 p{color:var(--muted)}
 .lede{font-size:clamp(1.02rem,1.5vw,1.18rem);line-height:1.85;max-width:56ch}
-.s-label{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;letter-spacing:.06em;color:var(--muted)}
-.s-label b{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:500;color:var(--accent);letter-spacing:0}
+.s-label{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+.s-label b{font-family:var(--mono);font-weight:500;color:var(--accent);letter-spacing:0}
 .s-label::after{content:"";width:34px;height:1px;background:var(--line)}
 
 /* ---------- buttons ---------- */
@@ -97,7 +98,7 @@ p{color:var(--muted)}
 .nav{position:sticky;top:0;z-index:100;background:rgba(247,244,238,.86);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
 .nav.is-scrolled{border-bottom-color:var(--line);box-shadow:0 1px 0 rgba(11,14,17,.02)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
-.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;min-height:44px}
 .brand img{width:34px;height:34px;border-radius:8px}
 .brand-t{font-weight:700;font-size:1.12rem;letter-spacing:.04em;color:var(--ink)}
 .brand-s{display:none;font-size:.7rem;letter-spacing:.02em;color:var(--muted);border-inline-start:1px solid var(--line);padding-inline-start:10px;margin-inline-start:2px}
@@ -106,8 +107,8 @@ p{color:var(--muted)}
 .nav-links a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:var(--org,right);transition:transform .25s var(--ease)}
 .nav-links a:hover::after{transform:scaleX(1)}
 .nav-actions{display:flex;align-items:center;gap:10px}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
-.lang button{font-size:.78rem;font-weight:600;padding:6px 11px;border-radius:999px;color:var(--muted);min-height:32px}
+.lang{display:flex;direction:ltr;border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{font-size:.8rem;font-weight:600;padding:0 13px;border-radius:999px;color:var(--muted);min-height:44px}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;align-items:center;justify-content:center}
 .menu-btn svg{width:20px;height:20px}
@@ -124,7 +125,7 @@ p{color:var(--muted)}
 .hero-in{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(64px,8vw,110px) clamp(72px,9vw,120px)}
 .hero h1{color:#fff;margin-bottom:20px}
 .hero .lede{color:#C6CDD4;max-width:52ch}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.8rem;font-weight:500;letter-spacing:.02em;color:#AEB7C0;margin-bottom:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.8rem;font-weight:500;letter-spacing:0;color:#AEB7C0;margin-bottom:22px}
 .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(15,91,224,.18)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;margin-top:34px;padding-top:26px;border-top:1px solid var(--line-d)}
@@ -180,7 +181,7 @@ section{padding-block:clamp(64px,8vw,110px)}
 .pain-list{display:grid;gap:0;margin-top:8px;max-width:960px}
 .pain{display:grid;grid-template-columns:52px minmax(160px,220px) 1fr;gap:6px 26px;padding:26px 0;border-top:1px solid var(--line);align-items:baseline}
 .pain:last-child{border-bottom:1px solid var(--line)}
-.pain .pn{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.82rem;color:var(--muted);padding-top:4px}
+.pain .pn{font-family:var(--mono);font-size:.82rem;color:var(--muted);padding-top:4px}
 .pain h3{color:var(--text)}
 .pain p{max-width:62ch}
 .pain p{font-size:.96rem}
@@ -189,6 +190,10 @@ section{padding-block:clamp(64px,8vw,110px)}
 
 /* services */
 .services{background:var(--paper-2);border-block:1px solid var(--line)}
+.svc-group{margin-top:clamp(26px,3vw,38px)}
+.svc-group:first-of-type{margin-top:clamp(30px,3.4vw,42px)}
+.grp{display:flex;align-items:center;gap:14px;font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:12px}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .svc{background:var(--paper);padding:28px 26px;transition:background .2s var(--ease)}
 .svc:hover{background:#fff}
@@ -196,33 +201,34 @@ section{padding-block:clamp(64px,8vw,110px)}
 .svc:hover .ico{color:var(--accent);border-color:#C9D5EE;background:#fff}
 .svc h3{margin-bottom:6px}
 .svc p{font-size:.92rem;line-height:1.7}
-.svc .n{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.72rem;color:#9AA29B;float:inline-end;margin-top:2px}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px);position:relative}
 .step{position:relative;padding-top:30px}
 .step::before{content:"";position:absolute;top:0;inset-inline:0;height:1px;background:var(--line)}
 .step::after{content:"";position:absolute;top:-3px;inset-inline-start:0;width:7px;height:7px;border-radius:50%;background:var(--ink)}
-.step .sn{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.78rem;color:var(--accent);display:block;margin-bottom:12px}
+.step .sn{font-family:var(--mono);font-size:.78rem;color:var(--accent);display:block;margin-bottom:12px}
 .step h3{margin-bottom:6px}
 .step p{font-size:.94rem}
 
 /* why */
 .why{background:var(--ink);color:var(--paper)}
 .why .s-label{color:#8B959F}
+.why .s-label b{color:var(--accent-l)}
 .why .s-label::after{background:rgba(255,255,255,.16)}
 .why h2{color:#fff}
 .why .sec-head p{color:#A9B2BB}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);overflow:hidden}
 .why-item{background:var(--ink);padding:30px 28px;transition:background .25s}
 .why-item:hover{background:var(--ink-2)}
-.why-item .wn{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.74rem;color:#7F8891;display:block;margin-bottom:14px}
+.why-item .wn{font-family:var(--mono);font-size:.74rem;color:#7F8891;display:block;margin-bottom:14px}
 .why-item h3{color:#fff;margin-bottom:6px}
 .why-item p{color:#A9B2BB;font-size:.93rem}
-.stat{margin-top:clamp(34px,4vw,52px);display:grid;grid-template-columns:auto auto 1fr;align-items:end;gap:0 14px;border-top:1px solid rgba(255,255,255,.1);padding-top:34px}
-.stat .num{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:600;color:#fff;line-height:.95;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.stat .unit{font-size:clamp(1.1rem,2vw,1.5rem);color:var(--accent);font-weight:600;padding-bottom:6px}
-.stat .cap{color:#A9B2BB;font-size:.92rem;max-width:34ch;justify-self:end;text-align:start;padding-bottom:6px}
+.stat{margin-top:clamp(34px,4vw,52px);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px clamp(18px,3vw,44px);border-top:1px solid rgba(255,255,255,.1);padding-top:34px}
+.stat .num-wrap{display:inline-flex;align-items:baseline;gap:10px;white-space:nowrap}
+.stat .num{font-family:var(--mono);font-size:clamp(2.6rem,5.6vw,4rem);font-weight:500;color:#fff;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat .unit{font-size:clamp(1.1rem,1.8vw,1.4rem);color:var(--accent-l);font-weight:600}
+.stat .cap{color:#A9B2BB;font-size:.95rem;max-width:46ch;margin:0}
 
 /* case */
 .case{background:var(--paper)}
@@ -262,13 +268,16 @@ details p{padding:0 0 24px;font-size:.96rem;max-width:70ch}
 .foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
 .foot .brand-t{color:#fff}
 .foot p{color:#8B959F;font-size:.9rem;margin-top:12px;max-width:34ch}
-.foot h4{font-size:.78rem;letter-spacing:.08em;color:#7F8891;font-weight:600;margin-bottom:12px}
+.foot h4{font-size:.78rem;letter-spacing:0;color:#7F8891;font-weight:600;margin-bottom:12px}
 .foot ul{list-style:none;display:grid;gap:9px}
 .foot ul a,.foot ul span{font-size:.9rem;color:#C6CDD4}
+.foot ul a{display:inline-block;padding-block:11px}
 .foot ul a:hover{color:#fff}
-.foot-btm{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;color:#7F8891}
+.foot-btm{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:10px 22px;flex-wrap:wrap;font-size:.82rem;color:#7F8891}
+.foot-btm span{min-width:0}
 
 /* float */
+.mob-cta{display:none}
 .wa{position:fixed;bottom:20px;inset-inline-end:20px;z-index:90;display:inline-flex;align-items:center;gap:9px;background:#0B0E11;color:#fff;border-radius:999px;padding:0 18px;height:50px;font-size:.9rem;font-weight:600;box-shadow:0 12px 30px -12px rgba(11,14,17,.6);transition:transform .2s var(--ease)}
 .wa:hover{transform:translateY(-2px)}
 .wa svg{width:20px;height:20px}
@@ -283,9 +292,16 @@ details p{padding:0 0 24px;font-size:.96rem;max-width:70ch}
 /* ---------- responsive ---------- */
 @media(min-width:1024px){.brand-s{display:inline}}
 @media(max-width:1000px){
-  .hero-in{grid-template-columns:1fr;padding-block:clamp(48px,7vw,72px) clamp(56px,8vw,84px)}
-  .hero-art{max-width:360px;margin-inline:auto;margin-top:10px;aspect-ratio:1/.94}
-  .hero .lede{max-width:none}
+  .hero-in{display:flex;flex-direction:column;gap:0;padding-block:clamp(34px,6vw,56px) clamp(44px,7vw,72px)}
+  .hero-copy{display:contents}
+  .hero-copy>*{order:2}
+  .hero .eyebrow{order:1}
+  .hero h1{order:2;margin-bottom:14px}
+  .hero .lede{order:3;max-width:none}
+  .cta-row{order:4;margin-top:22px}
+  .hero-art{order:5;max-width:330px;margin:26px auto 4px;aspect-ratio:1/.92;width:100%}
+  .trust{order:6;margin-top:24px;padding-top:20px;flex-direction:column;gap:9px}
+  .hero-note{order:7;margin-top:12px}
   .svc-grid{grid-template-columns:repeat(2,1fr)}
   .why-grid{grid-template-columns:1fr}
   .foot-in{grid-template-columns:1fr 1fr}
@@ -295,14 +311,20 @@ details p{padding:0 0 24px;font-size:.96rem;max-width:70ch}
   .nav-links.open{display:flex}
   .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1rem}
   .nav-links a::after{display:none}
+  .nav-links .mob-cta{display:flex;margin:14px 0 4px;justify-content:center;border-bottom:0}
   .menu-btn{display:flex}
   .nav-cta{display:none}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .svc:last-child:nth-child(odd){grid-column:1/-1}
+  .foot-in{grid-template-columns:1fr 1fr}
+  .foot-in>div:first-child{grid-column:1/-1}
 }
 @media(max-width:680px){
   body{font-size:16px}
   .cta-row .btn{flex:1 1 100%}
-  .steps{grid-template-columns:1fr;gap:26px}
   .svc-grid{grid-template-columns:1fr}
+  .svc:last-child:nth-child(odd){grid-column:auto}
   .contact-grid{grid-template-columns:1fr}
   .foot-in{grid-template-columns:1fr;gap:26px}
   .hero-art{max-width:300px}
@@ -322,7 +344,7 @@ section[id]{scroll-margin-top:88px}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
@@ -331,13 +353,14 @@ section[id]{scroll-margin-top:88px}
       <span class="brand-t">RNVORA</span>
       <span class="brand-s">Business Systems &amp; Automation</span>
     </a>
-    <nav class="nav-links" id="navLinks" aria-label="أقسام الموقع">
+    <nav class="nav-links" id="navLinks" aria-label="أقسام الموقع" data-aria="nav_aria">
       <a href="#problem" data-i18n="nav_problem">المشكلة</a>
       <a href="#services" data-i18n="nav_services">الخدمات</a>
       <a href="#how" data-i18n="nav_how">طريقة الشغل</a>
       <a href="#why" data-i18n="nav_why">ليه RNVORA</a>
       <a href="#work" data-i18n="nav_work">شغلنا</a>
       <a href="#faq" data-i18n="nav_faq">أسئلة</a>
+      <a class="btn btn-primary mob-cta" href="https://wa.me/201093765969" target="_blank" rel="noopener" data-i18n="cta_call">احجز مكالمة ٢٠ دقيقة</a>
     </nav>
     <div class="nav-actions">
       <div class="lang" role="group" aria-label="اللغة">
@@ -437,42 +460,55 @@ section[id]{scroll-margin-top:88px}
       <h2 data-i18n="services_title">سيستم واحد بيلم شغل الشركة.</h2>
       <p data-i18n="services_sub">بدل الإكسل والواتساب والورق: كل حاجة في مكان واحد، وكل حاجة مربوطة ببعضها.</p>
     </div>
-    <div class="svc-grid">
-      <div class="svc" data-reveal>
+    <div class="svc-group">
+      <h3 class="grp" data-i18n="g1">العقود والبيع</h3>
+      <div class="svc-grid">
+        <div class="svc" data-reveal>
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
         <h3 data-i18n="s1t">توليد العقود</h3><p data-i18n="s1d">عقود بتتعمل أوتوماتيك من بيانات الصفقة، بدل ملفات الوورد اليدوية.</p>
-      </div>
-      <div class="svc" data-reveal data-d="1">
+        </div>
+        <div class="svc" data-reveal data-d="1">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5z"/><path d="M3 8.5V16l9 4.5 9-4.5V8.5M12 13v7.5"/></svg>
         <h3 data-i18n="s2t">المبيعات والمخزون</h3><p data-i18n="s2d">عقود مربوطة بأوامر البيع ومتابعة المخزون، فكل حاجة واضحة.</p>
-      </div>
-      <div class="svc" data-reveal data-d="2">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
-        <h3 data-i18n="s3t">الفواتير والتحصيل</h3><p data-i18n="s3d">فواتير العملاء، المديونيات، والمتحصل - لحظة بلحظة.</p>
-      </div>
-      <div class="svc" data-reveal>
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M17 5.5 19 7l-2 1.5M19 7h-3"/></svg>
-        <h3 data-i18n="s4t">إدارة المقاولين</h3><p data-i18n="s4d">مقاولين، مستحقات، ودفعات محسوبة للقرش.</p>
-      </div>
-      <div class="svc" data-reveal data-d="1">
+        </div>
+        <div class="svc" data-reveal data-d="1">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 17c3-1 4-3.5 4.5-7S11 4 14 4s4 2.2 3 4-3.6 2-5 2c-2 0-3.5 1-4 3.5"/><path d="M3 20c1.5-.6 2.6-1.6 3.2-2.8"/></svg>
         <h3 data-i18n="s5t">التوقيع الإلكتروني</h3><p data-i18n="s5d">توقيع على العقود أونلاين، بدل الطباعة والسكانر.</p>
+        </div>
       </div>
-      <div class="svc" data-reveal data-d="2">
+    </div>
+    <div class="svc-group">
+      <h3 class="grp" data-i18n="g2">الفلوس والمصاريف</h3>
+      <div class="svc-grid">
+        <div class="svc" data-reveal data-d="2">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+        <h3 data-i18n="s3t">الفواتير والتحصيل</h3><p data-i18n="s3d">فواتير العملاء، المديونيات، والمتحصل - لحظة بلحظة.</p>
+        </div>
+        <div class="svc" data-reveal>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M17 5.5 19 7l-2 1.5M19 7h-3"/></svg>
+        <h3 data-i18n="s4t">إدارة المقاولين</h3><p data-i18n="s4d">مقاولين، مستحقات، ودفعات محسوبة للقرش.</p>
+        </div>
+        <div class="svc" data-reveal data-d="2">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
         <h3 data-i18n="s6t">تكلفة المشاريع</h3><p data-i18n="s6d">خامات ومقاولين ومصاريف مقابل ميزانية المشروع، وهامش الربح ظاهر دايمًا.</p>
+        </div>
       </div>
-      <div class="svc" data-reveal>
+    </div>
+    <div class="svc-group">
+      <h3 class="grp" data-i18n="g3">الشغل والتقارير</h3>
+      <div class="svc-grid">
+        <div class="svc" data-reveal>
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M3 9h18"/><path d="m12.5 14 1.5 1.5 3-3"/></svg>
         <h3 data-i18n="s7t">إدارة المشاريع</h3><p data-i18n="s7d">مهام ومراحل وتسليمات في مكان واحد.</p>
-      </div>
-      <div class="svc" data-reveal data-d="1">
+        </div>
+        <div class="svc" data-reveal data-d="1">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
         <h3 data-i18n="s8t">مواقع وأنظمة ويب</h3><p data-i18n="s8d">موقع شركتك وبوابات العملاء مربوطة بالسيستم.</p>
-      </div>
-      <div class="svc" data-reveal data-d="2">
+        </div>
+        <div class="svc" data-reveal data-d="2">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 17.5 8 11l4 3.5L21 5.5"/><path d="M16 5.5h5v5"/></svg>
         <h3 data-i18n="s9t">بيانات وتقارير</h3><p data-i18n="s9d">داشبورد لحظي لصاحب القرار: كاش، تحصيل، وهوامش.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -535,8 +571,7 @@ section[id]{scroll-margin-top:88px}
       </div>
     </div>
     <div class="stat" data-reveal>
-      <span class="num" data-count="60">60</span>
-      <span class="unit" data-i18n="stat_unit">ألف+</span>
+      <span class="num-wrap"><span class="num">60</span><span class="unit" data-i18n="stat_unit">ألف+</span></span>
       <span class="cap" data-i18n="stat_cap">مستخدم على منصة تعليمية أدارت المؤسسة عملياتها قبل RNVORA.</span>
     </div>
   </div>
@@ -639,7 +674,7 @@ section[id]{scroll-margin-top:88px}
     </div>
     <div class="foot-btm">
       <span data-i18n="foot_copy">© 2026 RNVORA. كل الحقوق محفوظة.</span>
-      <span>Business Systems &amp; Automation · Egypt</span>
+      <span dir="ltr" lang="en">Business Systems &amp; Automation · Egypt</span>
     </div>
   </div>
 </footer>
@@ -652,6 +687,7 @@ section[id]{scroll-margin-top:88px}
 <script>
 var T={
 ar:{
+ skip:"تخطَّ إلى المحتوى",nav_aria:"أقسام الموقع",
  nav_problem:"المشكلة",nav_services:"الخدمات",nav_how:"طريقة الشغل",nav_why:"ليه RNVORA",nav_work:"شغلنا",nav_faq:"أسئلة",
  eyebrow:"أنظمة أعمال وأتمتة · مصر",
  hero_title:"شغلك كله،<br>في سيستم واحد.",
@@ -665,6 +701,7 @@ ar:{
  p2t:"المخزون في ملف إكسل",p2d:"الملف على جهاز واحد، وكل حد شغال بنسخة مختلفة.",
  p3t:"الفواتير في دفتر",p3d:"مين دفع ومين لسه، مش باين غير لما تقعد تحسب.",
  p_close:"السيستم بيجمع الأرقام كلها في مكان واحد، وبيتحدّث مع كل حركة.",
+ g1:"العقود والبيع",g2:"الفلوس والمصاريف",g3:"الشغل والتقارير",
  s_label:"اللي بنبنيه",services_title:"سيستم واحد بيلم شغل الشركة.",services_sub:"بدل الإكسل والواتساب والورق: كل حاجة في مكان واحد، وكل حاجة مربوطة ببعضها.",
  s1t:"توليد العقود",s1d:"عقود بتتعمل أوتوماتيك من بيانات الصفقة، بدل ملفات الوورد اليدوية.",
  s2t:"المبيعات والمخزون",s2d:"عقود مربوطة بأوامر البيع ومتابعة المخزون، فكل حاجة واضحة.",
@@ -680,7 +717,7 @@ ar:{
  h2t:"عرض بمثال على شغلك",h2d:"بنوريك سيستم شغال على حالة شبه حالتك، بسعر ثابت وميعاد تسليم واضح.",
  h3t:"تسليم وتدريب",h3d:"تستلم النظام شغال، وفريقك يتدرب عليه، وإحنا معاك بعد التسليم.",
  w_label:"ليه RNVORA",why_title:"مش وكالة بتبيع اشتراكات.",why_sub:"بنسلمك سيستم شغال، وملكك.",
- w1t:"من غير رسوم ترخيص لكل مستخدم",w1d:"بنبني على ERPNext مفتوح المصدر، فالسيستم ملكك ومفيش فاتورة شهرية بتكبر مع عدد الموظفين.",
+ w1t:"من غير رسوم ترخيص لكل مستخدم",w1d:"بنبني على <bdi>ERPNext</bdi> مفتوح المصدر، فالسيستم ملكك ومفيش فاتورة شهرية بتكبر مع عدد الموظفين.",
  w2t:"تسليم شغال، مش وعود",w2d:"بنسلم النظام وهو بيشتغل على شغلك الحقيقي، مع تدريب فريقك عليه.",
  w3t:"قريبين منك",w3d:"فريق مصري بيفهم طريقة شغل الشركات هنا، وبيتكلم لغتك.",
  w4t:"خبرة عمليات حقيقية",w4d:"قبل RNVORA، المؤسسة أدارت عمليات منصة تعليمية بتخدم أكتر من ٦٠ ألف مستخدم.",
@@ -704,6 +741,7 @@ ar:{
  desc:"RNVORA بتبني أنظمة إدارة على مقاس شركتك: عقود، فواتير وتحصيل، مخزون، مقاولين، وتقارير لحظية. من غير رسوم ترخيص لكل مستخدم."
 },
 en:{
+ skip:"Skip to content",nav_aria:"Site sections",
  nav_problem:"Problem",nav_services:"Services",nav_how:"How we work",nav_why:"Why RNVORA",nav_work:"Our work",nav_faq:"FAQ",
  eyebrow:"Business Systems & Automation · Egypt",
  hero_title:"Your whole business,<br>in one system.",
@@ -717,6 +755,7 @@ en:{
  p2t:"Stock lives in one Excel file",p2d:"The file sits on one laptop, and everyone works from a different copy.",
  p3t:"Invoices live in a paper book",p3d:"Who paid and who did not is only visible when you sit down and add it up.",
  p_close:"The system keeps every number in one place, and updates as work happens.",
+ g1:"Contracts & sales",g2:"Money & costs",g3:"Work & reporting",
  s_label:"What we build",services_title:"One system that holds the company's work.",services_sub:"Instead of spreadsheets, chat threads and paper: one place, with everything connected.",
  s1t:"Contract generation",s1d:"Contracts generated automatically from deal data, instead of manual Word files.",
  s2t:"Sales & stock",s2d:"Contracts linked to sales orders with stock tracking, so everything stays visible.",
@@ -732,7 +771,7 @@ en:{
  h2t:"A demo on your case",h2d:"We show you a working system on a case like yours, with a fixed price and a clear delivery date.",
  h3t:"Delivery and training",h3d:"You receive the system running, your team gets trained, and we stay with you after delivery.",
  w_label:"Why RNVORA",why_title:"Not an agency selling subscriptions.",why_sub:"We hand over a running system that you own.",
- w1t:"No per-user licence fees",w1d:"We build on open-source ERPNext, so the system is yours and the monthly bill does not grow with headcount.",
+ w1t:"No per-user licence fees",w1d:"We build on open-source <bdi>ERPNext</bdi>, so the system is yours and the monthly bill does not grow with headcount.",
  w2t:"Delivered running, not promised",w2d:"We hand over the system working on your real workflows, with your team trained on it.",
  w3t:"Close to you",w3d:"An Egyptian team that understands how companies here work, and speaks your language.",
  w4t:"Real operations experience",w4d:"Before RNVORA, our founder ran operations for an education platform serving more than 60,000 users.",
@@ -764,11 +803,18 @@ function setLang(l){
   for(var i=0;i<nodes.length;i++){
     var k=nodes[i].getAttribute('data-i18n');
     if(!t[k]) continue;
-    if(k==='hero_title'){nodes[i].innerHTML=t[k];}
+    if(k==='hero_title'||k==='w1d'){nodes[i].innerHTML=t[k];}
     else{nodes[i].textContent=t[k];}
   }
   var ba=document.getElementById('btn-ar'),be=document.getElementById('btn-en');
   if(ba&&be){ba.setAttribute('aria-pressed',l==='ar');be.setAttribute('aria-pressed',l==='en');}
+  var ar=nodes.length&&document.querySelectorAll('[data-aria]');
+  for(var j=0;j<ar.length;j++){
+    var ak=ar[j].getAttribute('data-aria'); if(t[ak]) ar[j].setAttribute('aria-label',t[ak]);
+  }
+  var mb=document.getElementById('menuBtn'); if(mb) mb.setAttribute('aria-label',l==='ar'?'القائمة':'Menu');
+  var lg=document.querySelector('.lang'); if(lg) lg.setAttribute('aria-label',l==='ar'?'اللغة':'Language');
+  var wa=document.querySelector('.wa'); if(wa) wa.setAttribute('aria-label',l==='ar'?'واتساب':'WhatsApp');
   document.title=t.title;
   var md=document.querySelector('meta[name="description"]');
   if(md) md.setAttribute('content',t.desc);
@@ -814,31 +860,6 @@ function setLang(l){
     });
   },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
   for(var j=0;j<els.length;j++) io.observe(els[j]);
-})();
-
-/* counter */
-(function(){
-  var el=document.querySelector('[data-count]');
-  if(!el) return;
-  var target=parseInt(el.getAttribute('data-count'),10)||0;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!('IntersectionObserver' in window)){el.textContent=target;return;}
-  var done=false;
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(!en.isIntersecting||done) return;
-      done=true; io.unobserve(el);
-      var start=performance.now(),dur=1100;
-      function step(now){
-        var p=Math.min(1,(now-start)/dur);
-        var e=1-Math.pow(1-p,3);
-        el.textContent=Math.round(e*target);
-        if(p<1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    });
-  },{threshold:0.6});
-  io.observe(el);
 })();
 
 </script>
