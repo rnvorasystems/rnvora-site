@@ -147,9 +147,9 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px;text-align:center
   <div class="wrap">
     <div class="card">
       <h2>الفورمولا اللي بتحسب المخزون</h2>
-      <div class="formula" id="f1">=SUMIFS(الحركات!$D:$D,الحركات!$C:$C,$B3,الحركات!$H:$H,-1)</div>
-      <p>بتجمع كل الكمية اللي خرجت من الصنف من شيت الحركات. المتاح = المخزون الافتتاحي + الوارد − اللي خرج، وهو نفس اللي بتحسبه خانة «المتاح» في شيت المخزون.</p>
-      <div class="callout"><b>إكسل بيفصل بفاصلة منقوطة؟</b> اكتبها كده: <bdi dir="ltr">=SUMIFS(الحركات!$D:$D;الحركات!$C:$C;$B3;الحركات!$H:$H;-1)</bdi></div>
+      <div class="formula" id="f1">=SUMIFS($D:$D,$C:$C,$B3,$H:$H,-1)</div>
+      <p>دي اللي جوه شيت الحركات: بتجمع كل الكمية اللي خرجت من الصنف اللي في <bdi>B3</bdi>. والمتاح في شيت المخزون = المخزون الافتتاحي + الوارد − اللي خرج.</p>
+      <div class="callout"><b>إكسل بيفصل بفاصلة منقوطة؟</b> اكتبها كده: <bdi dir="ltr">=SUMIFS($D:$D;$C:$C;$B3;$H:$H;-1)</bdi></div>
       <div class="actions">
         <button class="btn btn-ghost" id="copyFormula" type="button">انسخ الفورمولا</button>
       </div>
@@ -243,9 +243,9 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px;text-align:center
   });}
   var f=document.getElementById('copyFormula');
   if(f){f.addEventListener('click',function(){
-    copy('=SUMIFS(الحركات!$D:$D,الحركات!$C:$C,$B3,الحركات!$H:$H,-1)',f,'اتنسخت ✓');
+    copy('=SUMIFS($D:$D,$C:$C,$B3,$H:$H,-1)',f,'اتنسخت ✓');
   });}
 })();
 </script>
 </body>
-</html>
+  </html>
