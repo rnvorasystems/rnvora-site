@@ -75,7 +75,7 @@ section:first-of-type{padding-top:clamp(36px,5vw,56px)}
 .s-label{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;letter-spacing:0;color:var(--muted);margin-bottom:14px}
 .s-label b{font-family:var(--mono);font-weight:500;color:var(--accent);letter-spacing:0}
 .s-label::after{content:"";width:34px;height:1px;background:var(--line)}
-h2{font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.35;font-weight:600;color:var(--ink);margin-bottom:12px}
+h2{font-size:clamp(1.55rem,3vw,2.35rem);line-height:1.35;font-weight:600;color:var(--ink);margin-bottom:12px}
 p{font-size:1rem}
 p+p{margin-top:10px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
@@ -99,7 +99,8 @@ p+p{margin-top:10px}
 .name{font-weight:600;color:var(--ink)}
 .badge{display:inline-block;margin-inline-start:8px;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line);font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
 .low{background:var(--warn-bg)}
-.alert{color:var(--warn);font-weight:600}
+.tr.low .alert{background:var(--ink)}
+.alert{color:#fff;background:var(--warn);border-radius:999px;padding:3px 12px;justify-self:start;align-self:center;font-weight:600;font-size:.88rem}
 
 /* formula */
 .formula{font-family:var(--mono);direction:ltr;text-align:left;background:var(--ink);color:#fff;border-radius:12px;padding:16px 18px;font-size:.95rem;overflow-x:auto;margin-bottom:14px;unicode-bidi:isolate}
@@ -145,6 +146,8 @@ ol.steps li::before{content:counter(s,decimal-leading-zero);flex:0 0 30px;font-f
   .tr{grid-template-columns:1fr 1fr;gap:0}
   .th{display:none}
   .tbl .tr:has(.th){display:none}
+  .tr.low{background:var(--warn-bg)}
+  .tr .td.alert::before{content:none}
   .formula{font-size:.78rem;padding:14px 14px}
   .td{border-bottom:0;padding:5px 0}
   .tr{border-bottom:1px solid var(--line);padding:14px 16px;gap:4px 12px;background:#fff}
@@ -193,7 +196,7 @@ ol.steps li::before{content:counter(s,decimal-leading-zero);flex:0 0 30px;font-f
 <a class="btn btn-ghost" href="https://docs.google.com/spreadsheets/d/1cCWRniOwMOhAUpg5Z0V2-V4sYlbAFInEkzB0qTc3NtA/edit?usp=sharing" target="_blank" rel="noopener">افتح الشيت في جوجل شيتس</a>
 </div>
 <p class="status" id="dlStatus" role="status"></p>
-<p class="caption">الشيت ملف إكسل حقيقي فيه ٨ شيتات: أصناف، وحركات، ومخزون، وطلب، وراكد، وأرباح، ولوحة، وقوايم. ولو بتحب تشتغل من الموبايل، افتح نسخة جوجل شيتس واعمل منها نسخة عندك.</p>
+<p class="caption">الشيت ملف إكسل حقيقي فيه 8 شيتات: أصناف، وحركات، ومخزون، وطلب، وراكد، وأرباح، ولوحة، وقوايم. ولو بتحب تشتغل من الموبايل، افتح نسخة جوجل شيتس واعمل منها نسخة عندك.</p>
 </div>
 </div>
 </section>
@@ -203,7 +206,7 @@ ol.steps li::before{content:counter(s,decimal-leading-zero);flex:0 0 30px;font-f
 <div class="card" data-reveal>
 <span class="s-label"><b>02</b><span>الأخطاء</span></span>
 
-<h2>٣ أخطاء بتخلي الرقم يغلط</h2>
+<h2>3 أخطاء بتخلي الرقم يغلط</h2>
 <div class="rows">
 <div class="row"><span class="num">1</span><span><span class="t">المخزون بيتكتب بعد البيع</span><span class="d">الكمية بتتكتب آخر اليوم، فبتعرف بعد ما تكون بعت حاجة مش موجودة.</span></span></div>
 <div class="row"><span class="num">2</span><span><span class="t">أوردر من غير رقم</span><span class="d">لو مفيش رقم للأوردر، مفيش طريقة تعرف هو وصل فين ولا مين سأل عليه.</span></span></div>
@@ -220,10 +223,10 @@ ol.steps li::before{content:counter(s,decimal-leading-zero);flex:0 0 30px;font-f
 
 <h2>نفس اللي في الشيت</h2>
 <div class="tbl" id="tbl">
-<div class="tr"><div class="th">الصنف</div><div class="th">المتاح</div><div class="th">حد الطلب</div><div class="th">استهلاك ٩٠ يوم</div><div class="th">تغطية بالأيام</div><div class="th">الحالة</div></div>
-<div class="tr low"><div class="td name">كرتونة كبيرة</div><div class="td" data-label="المتاح">10</div><div class="td" data-label="حد الطلب">20</div><div class="td" data-label="استهلاك ٩٠ يوم">60</div><div class="td" data-label="تغطية بالأيام">15</div><div class="td alert" data-label="الحالة">اطلب الآن</div></div>
-<div class="tr"><div class="td name">رول تغليف</div><div class="td" data-label="المتاح">19</div><div class="td" data-label="حد الطلب">15</div><div class="td" data-label="استهلاك ٩٠ يوم">18</div><div class="td" data-label="تغطية بالأيام">95</div><div class="td alert" data-label="الحالة">قريب من الحد</div></div>
-<div class="tr"><div class="td name">كرتونة صغيرة</div><div class="td" data-label="المتاح">74</div><div class="td" data-label="حد الطلب">25</div><div class="td" data-label="استهلاك ٩٠ يوم">36</div><div class="td" data-label="تغطية بالأيام">185</div><div class="td" data-label="الحالة">تمام</div></div>
+<div class="tr"><div class="th">الصنف</div><div class="th">المتاح</div><div class="th">حد الطلب</div><div class="th">استهلاك 90 يوم</div><div class="th">تغطية بالأيام</div><div class="th">الحالة</div></div>
+<div class="tr low"><div class="td name">كرتونة كبيرة</div><div class="td" data-label="المتاح">10</div><div class="td" data-label="حد الطلب">20</div><div class="td" data-label="استهلاك 90 يوم">60</div><div class="td" data-label="تغطية بالأيام">15</div><div class="td alert" data-label="الحالة">اطلب الآن</div></div>
+<div class="tr"><div class="td name">رول تغليف</div><div class="td" data-label="المتاح">19</div><div class="td" data-label="حد الطلب">15</div><div class="td" data-label="استهلاك 90 يوم">18</div><div class="td" data-label="تغطية بالأيام">95</div><div class="td alert" data-label="الحالة">قريب من الحد</div></div>
+<div class="tr"><div class="td name">كرتونة صغيرة</div><div class="td" data-label="المتاح">74</div><div class="td" data-label="حد الطلب">25</div><div class="td" data-label="استهلاك 90 يوم">36</div><div class="td" data-label="تغطية بالأيام">185</div><div class="td" data-label="الحالة">تمام</div></div>
 </div>
 <div class="actions">
 <button class="btn btn-ghost" id="copyTable" type="button">انسخ الجدول</button>
@@ -254,7 +257,7 @@ ol.steps li::before{content:counter(s,decimal-leading-zero);flex:0 0 30px;font-f
 <div class="card" data-reveal>
 <span class="s-label"><b>05</b><span>الخطوات</span></span>
 
-<h2>٤ خطوات</h2>
+<h2>4 خطوات</h2>
 <ol class="steps">
 <li>نزّل الشيت وافتحه في إكسل أو جوجل شيتس.</li>
 <li>اكتب أصنافك في شيت الأصناف: الاسم والوحدة وحد الطلب والتكلفة وسعر البيع.</li>
