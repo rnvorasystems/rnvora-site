@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شيت المخزون والأوردرات | RNVORA</title>
+<meta name="description" content="شيت إكسل جاهز لمتابعة المخزون والأوردرات، مع فورمولا مبيعات الصنف وتنبيه المخزون. من RNVORA.">
+<style>
+:root{
+  --navy:#0b2c4d;
+  --blue:#1b6fe0;
+  --teal:#14b8a6;
+  --ink:#12253a;
+  --muted:#5b6b7d;
+  --bg:#ffffff;
+  --soft:#f3f7fb;
+  --line:#e3ebf3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--blue)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-weight:800;font-size:20px;color:var(--navy);letter-spacing:.5px}
+.nav-inner a.back{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+.nav-inner a.back:hover{color:var(--blue)}
+.hero{padding:44px 0 8px;background:linear-gradient(160deg,#f3f7fb 0%,#ffffff 70%)}
+.eyebrow{display:inline-block;background:#e8f1fd;color:var(--blue);font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px;margin-bottom:14px}
+h1{font-size:34px;line-height:1.35;font-weight:800;color:var(--navy)}
+.lede{color:var(--muted);font-size:17px;margin-top:12px}
+section{padding:26px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(11,44,77,.05)}
+h2{font-size:20px;color:var(--navy);margin-bottom:14px;font-weight:800}
+p{font-size:16px}
+p + p{margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;box-shadow:0 8px 24px rgba(27,111,224,.28)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--navy);background:#fff}
+.caption{color:var(--muted);font-size:13.5px;margin-top:8px}
+.rows{display:grid;gap:12px}
+.row{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px}
+.row .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8f1fd;color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.row .t{font-weight:700;color:var(--navy);display:block;font-size:15.5px}
+.row .d{color:var(--muted);font-size:14.5px;display:block}
+.tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tr{display:grid;grid-template-columns:1.6fr .8fr 1fr 1fr .8fr .9fr}
+.th{background:var(--soft);font-weight:700;color:var(--navy);font-size:13.5px;padding:11px 10px;border-bottom:1px solid var(--line)}
+.td{padding:12px 10px;font-size:15px;border-bottom:1px solid var(--line)}
+.tr:last-child .td{border-bottom:0}
+.name{font-weight:700;color:var(--navy)}
+.badge{display:inline-block;margin-inline-start:8px;background:#fff1e6;color:#b45309;border:1px solid #f7d9bb;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.low{background:#fffaf4}
+.alert{color:#b45309;font-weight:700}
+.formula{font-family:'Inter',ui-monospace,monospace;direction:ltr;text-align:left;background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;font-size:16px;overflow-x:auto;margin-bottom:12px}
+.callout{background:var(--soft);border:1px solid var(--line);border-inline-start:4px solid var(--teal);border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:12px}
+.callout b{color:var(--navy)}
+ol.steps{list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:flex;gap:12px;font-size:15.5px}
+ol.steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:#e8f1fd;color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.contact{display:grid;gap:6px;font-size:15.5px}
+.contact a{text-decoration:none;font-weight:600}
+.closing{background:var(--soft);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:14px;text-align:center;margin:18px 0 0}
+footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px;text-align:center}
+@media (max-width:640px){
+  h1{font-size:26px}
+  .card{padding:18px}
+  .tr{grid-template-columns:1fr 1fr;gap:0}
+  .th{display:none}
+  .td{border-bottom:0;padding:6px 0}
+  .tr{border-bottom:1px solid var(--line);padding:12px 14px;gap:4px 12px}
+  .tr .td::before{content:attr(data-label) ": ";color:var(--muted);font-size:13px}
+  .name{grid-column:1 / -1;margin-bottom:4px}
+  .name::before{content:none!important}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="https://rnvora.pages.dev/"><b>RNVORA</b></a>
+    <a class="back" href="https://rnvora.pages.dev/">الموقع الرئيسي</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">شيت جاهز مجانًا</span>
+    <h1>اعرف مخزونك وأوردراتك من غير ما تسأل حد</h1>
+    <p class="lede">ثلاث خطوات، وجدول واحد، وفورمولا واحدة. من غير أي برنامج جديد.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="card">
+      <h2>نزّل الشيت والورقة</h2>
+      <p>الشيت جاهز في إكسل: الإجمالي بيتحسب لوحده، وفورمولا الصنف شغالة، وتنبيه المخزون موجود. نزّله وافتحه على الموبايل أو الكمبيوتر.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="rnvora-stock-sheet.xlsx" download="rnvora-stock-sheet.xlsx">حمّل الشيت إكسل</a>
+        <a class="btn btn-ghost" href="rnvora-stock-onepager.pdf" download="rnvora-stock-onepager.pdf">حمّل الورقة</a>
+        <a class="btn btn-ghost" href="https://docs.google.com/spreadsheets/d/1n7-a0gu0ul3iSpp-7gygfzEpTP4ut2_2Egxjzc00z4w/edit?usp=sharing" target="_blank" rel="noopener">افتح الشيت في جوجل شيتس</a>
+      </div>
+      <p class="caption">الشيت ملف إكسل حقيقي، فيه نفس الأصناف والفورمولا اللي تحت. ولو بتحب تشتغل من الموبايل، افتح نسخة جوجل شيتس واعمل منها نسخة عندك.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="card">
+      <h2>٣ أخطاء بتخلي الرقم يغلط</h2>
+      <div class="rows">
+        <div class="row"><span class="num">١</span><span><span class="t">المخزون بيتكتب بعد البيع</span><span class="d">الكمية بتتكتب آخر اليوم، فبتعرف بعد ما تكون بعت حاجة مش موجودة.</span></span></div>
+        <div class="row"><span class="num">٢</span><span><span class="t">أوردر من غير رقم</span><span class="d">لو مفيش رقم للأوردر، مفيش طريقة تعرف هو وصل فين ولا مين سأل عليه.</span></span></div>
+        <div class="row"><span class="num">٣</span><span><span class="t">نفس الصنف باسمين</span><span class="d">«كرتونة» و«كرتونة كبيرة» بيبقوا صنفين في الجدول، والرقم بيتقسم نصين.</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="card">
+      <h2>نفس اللي في الشيت</h2>
+      <div class="tbl" id="tbl">
+        <div class="tr"><div class="th">الصنف</div><div class="th">الكمية</div><div class="th">سعر الوحدة</div><div class="th">الإجمالي</div><div class="th">المخزون</div><div class="th">الحد الأدنى</div></div>
+        <div class="tr"><div class="td name">كرتونة كبيرة</div><div class="td" data-label="الكمية">12</div><div class="td" data-label="سعر الوحدة">300</div><div class="td" data-label="الإجمالي">3,600</div><div class="td" data-label="المخزون">40</div><div class="td" data-label="الحد الأدنى">10</div></div>
+        <div class="tr low"><div class="td name">رول<span class="badge">تحت الحد الأدنى</span></div><div class="td" data-label="الكمية">40</div><div class="td" data-label="سعر الوحدة">70</div><div class="td" data-label="الإجمالي">2,800</div><div class="td alert" data-label="المخزون">7</div><div class="td" data-label="الحد الأدنى">15</div></div>
+        <div class="tr"><div class="td name">شنطة</div><div class="td" data-label="الكمية">25</div><div class="td" data-label="سعر الوحدة">75</div><div class="td" data-label="الإجمالي">1,875</div><div class="td" data-label="المخزون">30</div><div class="td" data-label="الحد الأدنى">10</div></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="copyTable" type="button">انسخ الجدول</button>
+      </div>
+      <p class="caption">بينسخ الجدول كنص مفصول بـ Tab، تلصقه في إكسل أو جوجل شيتس ويطلع جدول جاهز.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="card">
+      <h2>صنف واحد بس</h2>
+      <div class="formula" id="f1">=SUMIF($A:$A,$H2,$D:$D)</div>
+      <p>بتجمع لك مبيعات صنف واحد من الجدول كله. تحط اسم الصنف في خانة <bdi>H2</bdi>، والرقم يطلع لوحده.</p>
+      <div class="callout"><b>إكسل بيفصل بفاصلة منقوطة؟</b> اكتبها كده: <bdi dir="ltr">=SUMIF($A:$A;$H2;$D:$D)</bdi></div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="copyFormula" type="button">انسخ الفورمولا</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="card">
+      <h2>٤ خطوات</h2>
+      <ol class="steps">
+        <li>نزّل الشيت وافتحه في إكسل أو جوجل شيتس.</li>
+        <li>اكتب أصنافك في عمود الصنف، وحط لكل صنف الحد الأدنى اللي تحب تطلب عنده.</li>
+        <li>كل بيعة سجّلها في صف: الكمية × سعر الوحدة، والإجمالي بيتحسب لوحده.</li>
+        <li>حدّث عمود المخزون بعد كل بيعة، والصنف اللي تحت الحد الأدنى هيبان في الجدول.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="card">
+      <h2>مين ورا الورقة</h2>
+      <p>RNVORA — أنظمة مخزون وتكاليف للشركات اللي عندها مخزن.</p>
+      <div class="contact">
+        <a href="mailto:rnvorasystems@gmail.com">rnvorasystems@gmail.com</a>
+        <a href="tel:+201093765969" dir="ltr">+20 109 376 5969</a>
+        <a href="https://rnvora.pages.dev/">rnvora.pages.dev</a>
+      </div>
+    </div>
+    <p class="closing">الأرقام في المثال للتوضيح فقط. مفيش تسجيل ولا بيانات بتتطلب منك.</p>
+  </div>
+</section>
+
+<footer>RNVORA — Business Systems &amp; Automation</footer>
+
+<script>
+(function(){
+  var rows=[
+    ['الصنف','الكمية','سعر الوحدة','الإجمالي','المخزون','الحد الأدنى'],
+    ['كرتونة كبيرة','12','300','3600','40','10'],
+    ['رول','40','70','2800','7','15'],
+    ['شنطة','25','75','1875','30','10']
+  ];
+  function copy(text,btn,done){
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.top='-1000px';
+      document.body.appendChild(ta);ta.select();
+      var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){}
+      ta.remove();return ok;
+    }
+    function finish(ok){
+      var old=btn.textContent;
+      btn.textContent=ok?done:'مش شغال، علّم وانسخ';
+      setTimeout(function(){btn.textContent=old;},2000);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){finish(true);},function(){finish(fallback());});
+    }else{finish(fallback());}
+  }
+  var t=document.getElementById('copyTable');
+  if(t){t.addEventListener('click',function(){
+    copy(rows.map(function(r){return r.join('\t');}).join('\n'),t,'اتنسخ ✓');
+  });}
+  var f=document.getElementById('copyFormula');
+  if(f){f.addEventListener('click',function(){
+    copy('=SUMIF($A:$A,$H2,$D:$D)',f,'اتنسخت ✓');
+  });}
+})();
+</script>
+</body>
+</html>
